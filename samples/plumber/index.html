@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlane Plumbing (sample website)</title>
+<meta name="description" content="A sample five-page website made by Nodeway. The plumber is made up.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/samples/plumber/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/samples/plumber/style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the page</a>
+<header>
+  <a class="logo" href="/samples/plumber">Northlane Plumbing</a>
+  <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="/samples/plumber" aria-current=page>Home</a><a href="/samples/plumber/services">Services</a><a href="/samples/plumber/prices">Prices</a><a href="/samples/plumber/about">About</a><a href="/samples/plumber/contact">Contact</a></nav>
+  <a class="call" href="tel:+61255500142" aria-label="Call (02) 5550 0142">Call <span>(02) 5550 0142</span></a>
+</header>
+<main>
+<section class="room home" data-word="LEAK" data-level="0.62">
+  <canvas aria-hidden="true"></canvas>
+  <picture><source media="(max-width:900px)" srcset="/samples/plumber/img/index-small.webp"><img class="still" src="/samples/plumber/img/index.webp" alt="" width="1600" height="1000"></picture>
+  <div class="top"><h1>Quick, turn off the&nbsp;tap</h1><p id="say">The red wheel is real. Give it a turn.</p><div class="row"><a class="btn" href="/samples/plumber/contact">Ask us to come</a><a class="btn ghost" href="/samples/plumber/prices">See our prices</a></div></div>
+  <button class="valve" id="valve" aria-pressed="false" aria-label="Turn the tap off" hidden></button>
+  <p class="meter" id="meter" aria-hidden="true"><b>0</b> litres on the floor</p>
+  <div class="deep" id="help"><div class="sheet"><h2>What is wrong?</h2><div class="tabs" role="tablist" aria-label="Problems"><button role="tab" id="q0" data-say="DRIP" aria-controls="a0" aria-selected="true">Dripping tap</button><button role="tab" id="q1" data-say="CLOG" aria-controls="a1" aria-selected="false" tabindex=-1>Blocked drain</button><button role="tab" id="q2" data-say="COLD" aria-controls="a2" aria-selected="false" tabindex=-1>No hot water</button><button role="tab" id="q3" data-say="BURST" aria-controls="a3" aria-selected="false" tabindex=-1>Burst pipe</button><button role="tab" id="q4" data-say="FLUSH" aria-controls="a4" aria-selected="false" tabindex=-1>Running toilet</button><button role="tab" id="q5" data-say="WEAK" aria-controls="a5" aria-selected="false" tabindex=-1>Low water pressure</button></div><div role="tabpanel" id="a0" aria-labelledby="q0"><h3>Do this first</h3><p>Turn the small valve under the sink to the right until it stops. The drip can wait until morning, and the repair takes about 30 minutes.</p><p class="from">Repairs start at <b>$120</b></p></div><div role="tabpanel" id="a1" aria-labelledby="q1" hidden><h3>Do this first</h3><p>Stop using the sink, shower and toilet on that side of the house. Please do not pour in drain cleaner, it makes our work slower.</p><p class="from">Repairs start at <b>$160</b></p></div><div role="tabpanel" id="a2" aria-labelledby="q2" hidden><h3>Do this first</h3><p>Look at the heater. If there is a red light or a code on the screen, write it down and tell us when you call.</p><p class="from">Repairs start at <b>$140</b></p></div><div role="tabpanel" id="a3" aria-labelledby="q3" hidden><h3>Do this first</h3><p>Turn off the main tap, usually by the water meter. Then turn off the power near the water. Call us straight away.</p><p class="from">Repairs start at <b>$220</b></p></div><div role="tabpanel" id="a4" aria-labelledby="q4" hidden><h3>Do this first</h3><p>Take off the lid of the tank and push the rubber flap down. If the water stops, you need a new flap. It is a small job.</p><p class="from">Repairs start at <b>$120</b></p></div><div role="tabpanel" id="a5" aria-labelledby="q5" hidden><h3>Do this first</h3><p>Try another tap. If only one is weak, clean the little filter at its end. If all are weak, it is time for us to look.</p><p class="from">Repairs start at <b>$140</b></p></div></div></div>
+</section>
+<div id="text">
+
+<section class="lines">
+  <h2>Small jobs are&nbsp;welcome</h2>
+  <div><p class="lead">Many plumbers do not come out for one dripping tap. We do. Most small repairs take less than an hour, and we clean up before we leave.</p>
+  <dl><div><dt>One price</dt><dd>You get the price in writing. It never goes up without your yes.</dd></div><div><dt>A two-hour window</dt><dd>We give you a time, not a whole day. We send a message when we are on the way.</dd></div><div><dt>12 months of cover</dt><dd>If our repair fails within a year, we come back and fix it for free.</dd></div></dl></div>
+</section>
+<section class="cta"><h2>Water where it should&nbsp;not&nbsp;be?</h2><div><p>Turn off the main tap first. Then call us.</p><a class="btn" href="tel:+61255500142">Call (02) 5550 0142</a></div></section>
+</div>
+</main>
+<footer>
+  <div><p class="big">Northlane Plumbing</p><p>Eastbrook and 20 km around it</p></div>
+  <div><p><a href="tel:+61255500142">(02) 5550 0142</a></p><p>Monday to Friday, 7 am to 6 pm</p></div>
+  <div class="fnav"><a href="/samples/plumber">Home</a><a href="/samples/plumber/services">Services</a><a href="/samples/plumber/prices">Prices</a><a href="/samples/plumber/about">About</a><a href="/samples/plumber/contact">Contact</a></div>
+  <p class="sample">Sample website by Nodeway. The company, prices and phone number are made up.</p>
+</footer>
+<script type="module" src="/samples/plumber/page.js"></script>
+</body>
+</html>
