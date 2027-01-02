@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Northlane Plumbing (sample website)</title>
+<meta name="description" content="Contact Northlane Plumbing. A sample website made by Nodeway.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/samples/plumber/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/samples/plumber/style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the page</a>
+<header>
+  <a class="logo" href="/samples/plumber">Northlane Plumbing</a>
+  <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="/samples/plumber">Home</a><a href="/samples/plumber/services">Services</a><a href="/samples/plumber/prices">Prices</a><a href="/samples/plumber/about">About</a><a href="/samples/plumber/contact" aria-current=page>Contact</a></nav>
+  <a class="call" href="tel:+61255500142" aria-label="Call (02) 5550 0142">Call <span>(02) 5550 0142</span></a>
+</header>
+<main>
+<section class="room side form" data-word="CALL" data-level="0.6">
+  <canvas aria-hidden="true"></canvas>
+  <picture><source media="(max-width:900px)" srcset="/samples/plumber/img/contact-small.webp"><img class="still" src="/samples/plumber/img/contact.webp" alt="" width="1600" height="1000"></picture>
+  <div class="top"><h1>Ask us to come</h1><p>We answer within two hours during the day.</p></div>
+  <button class="valve" id="valve" aria-pressed="false" aria-label="Turn the tap off" hidden></button>
+  <form id="form" class="sheet" novalidate>
+<label>Your name<input id="name" name="name" autocomplete="name" required></label>
+<label>Phone number<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+<label>Street and town<input id="address" name="address" autocomplete="street-address" required></label>
+<label>What is the problem?<select id="problem" name="problem"><option data-say="DRIP">Dripping tap</option><option data-say="CLOG">Blocked drain</option><option data-say="COLD">No hot water</option><option data-say="BURST">Burst pipe</option><option data-say="FLUSH">Running toilet</option><option data-say="WEAK">Low water pressure</option><option data-say="CALL">Something else</option></select></label>
+<label>Tell us more (you can leave this empty)<textarea id="more" name="more" rows="2"></textarea></label>
+<button class="btn">Send</button><p class="msg" id="msg" role="status"></p></form>
+</section>
+<div id="text">
+<section class="lines"><h2>In a hurry?</h2><div><p class="phone"><a href="tel:+61255500142">(02) 5550 0142</a></p><p class="lead">With a burst pipe, please call. It is faster than the form.</p>
+<dl><div><dt>Hours</dt><dd>Monday to Friday, 7 am to 6 pm. Saturday, 8 am to 2 pm. Burst pipes: any time.</dd></div><div><dt>Where we work</dt><dd>Eastbrook, Millford, Oak Hill, Saltby and Lower Marsh. Not on the list? Call us and ask.</dd></div></dl></div></section>
+</div>
+</main>
+<footer>
+  <div><p class="big">Northlane Plumbing</p><p>Eastbrook and 20 km around it</p></div>
+  <div><p><a href="tel:+61255500142">(02) 5550 0142</a></p><p>Monday to Friday, 7 am to 6 pm</p></div>
+  <div class="fnav"><a href="/samples/plumber">Home</a><a href="/samples/plumber/services">Services</a><a href="/samples/plumber/prices">Prices</a><a href="/samples/plumber/about">About</a><a href="/samples/plumber/contact">Contact</a></div>
+  <p class="sample">Sample website by Nodeway. The company, prices and phone number are made up.</p>
+</footer>
+<script type="module" src="/samples/plumber/page.js"></script>
+</body>
+</html>

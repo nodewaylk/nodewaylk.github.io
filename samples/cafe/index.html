@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arc Café (sample website)</title>
+<meta name="description" content="A sample one-page website made by Nodeway. The café is made up.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/samples/cafe/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/samples/cafe/style.css">
+<link rel="modulepreload" href="/samples/cafe/scene.js" fetchpriority="low">
+<link rel="modulepreload" href="/samples/cafe/three.js" fetchpriority="low">
+<link rel="modulepreload" href="/samples/cafe/city.js" fetchpriority="low">
+<link rel="modulepreload" href="/samples/cafe/model.js" fetchpriority="low">
+<link rel="modulepreload" href="/samples/cafe/town.js" fetchpriority="low">
+<link rel="preload" href="/samples/cafe/img/shade.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/samples/cafe/img/town.webp" as="image" crossorigin fetchpriority="low">
+<link rel="preload" href="/samples/cafe/img/ground.webp" as="image" crossorigin fetchpriority="low">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<div id="stage" aria-hidden="true"><canvas id="view"></canvas><picture><source media="(max-width:820px)" srcset="/samples/cafe/img/still-small.webp"><img id="still" fetchpriority="high" src="/samples/cafe/img/still.webp" alt="" width="1600" height="1000"></picture></div>
+
+<header>
+  <a class="name" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 38V20a15 15 0 0 1 30 0v18H25V20a5 5 0 0 0-10 0v18Z" fill="currentColor"/></svg>Arc Café</a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#find">Find us</a><a href="#friday">Fridays</a><a class="book" href="#table">Book</a></nav>
+</header>
+
+<label id="sun" for="time" hidden><span id="clock">9:00 am</span></label>
+
+<main>
+  <section class="hero" id="top">
+    <div class="card">
+      <h1>Open while the&nbsp;sun is up</h1>
+      <p class="hint"><span id="hint">Drag the sun to see our day</span><input id="time" type="range" min="6" max="20" step="0.05" value="9" aria-label="Time of day"></p>
+      <p class="go"><a class="btn" href="#table">Book a table</a><a class="btn line" href="#menu">See the menu</a><b id="open">Every day, 7 am to 7 pm</b></p>
+    </div>
+  </section>
+
+  <section class="left" id="menu">
+    <div class="card">
+      <h2 id="mtitle">Morning</h2>
+      <div class="tabs" role="tablist" aria-label="Menu by time of day">
+        <button role="tab" id="t0" aria-controls="p0" aria-selected="true">7 to 11</button>
+        <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">11 to 3</button>
+        <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">3 to 7</button>
+      </div>
+      <ul role="tabpanel" id="p0" aria-labelledby="t0">
+        <li><i style="--c:0;--r:0"></i><h3>Flat white</h3><p>Two shots under silky milk</p><b>$5.00</b></li>
+        <li><i style="--c:1;--r:0"></i><h3>Filter coffee</h3><p>A new farm every week</p><b>$4.50</b></li>
+        <li><i style="--c:2;--r:0"></i><h3>Butter croissant</h3><p>Out of the oven at half past six</p><b>$4.50</b></li>
+        <li><i style="--c:3;--r:0"></i><h3>Eggs on sourdough</h3><p>Soft, with chilli butter</p><b>$13.00</b></li>
+        <li><i style="--c:4;--r:0"></i><h3>Banana bread</h3><p>Toasted, with salted butter</p><b>$6.00</b></li>
+      </ul>
+      <ul role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+        <li><i style="--c:0;--r:1"></i><h3>Tomato soup</h3><p>Roasted tomatoes, basil oil, toast</p><b>$12.00</b></li>
+        <li><i style="--c:1;--r:1"></i><h3>Toasted cheese</h3><p>Three cheeses on our own bread</p><b>$11.00</b></li>
+        <li><i style="--c:2;--r:1"></i><h3>Green bowl</h3><p>Beans, seeds and lemon</p><b>$13.50</b></li>
+        <li><i style="--c:3;--r:1"></i><h3>Iced latte</h3><p>Cold milk, two shots, plenty of ice</p><b>$6.00</b></li>
+        <li><i style="--c:4;--r:1"></i><h3>Lemonade</h3><p>Pressed when you order</p><b>$5.50</b></li>
+      </ul>
+      <ul role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <li><i style="--c:0;--r:2"></i><h3>Carrot cake</h3><p>Walnuts, orange and soft icing</p><b>$6.50</b></li>
+        <li><i style="--c:1;--r:2"></i><h3>Lemon slice</h3><p>Sharp, sweet and very yellow</p><b>$5.00</b></li>
+        <li><i style="--c:2;--r:2"></i><h3>Affogato</h3><p>Hot espresso over vanilla ice cream</p><b>$7.00</b></li>
+        <li><i style="--c:3;--r:2"></i><h3>Hot chocolate</h3><p>Real melted chocolate</p><b>$5.50</b></li>
+        <li><i style="--c:4;--r:2"></i><h3>Cheese plate</h3><p>For two, with figs and crackers</p><b>$16.00</b></li>
+      </ul>
+      <p class="small">Oat, soy and almond milk cost nothing extra.</p>
+    </div>
+  </section>
+
+  <section class="right" id="find">
+    <div class="card">
+      <h2>Two streets, one corner</h2>
+      <address>12 Station Street, where it meets Mill Lane<br>Eastbrook</address>
+      <p id="busy">Move the time and see how full we are.</p>
+      <div class="bars" id="bars" role="group" aria-label="How full we are, hour by hour"></div>
+      <ul class="ways"><li><b>Tram 4</b> stops at the door</li><li><b>Bikes</b> have a stand by the A</li><li><b>Dogs</b> get a bowl of water</li></ul>
+    </div>
+  </section>
+
+  <section class="left" id="table">
+    <div class="card">
+      <h2>See the light at your&nbsp;table</h2>
+      <p>Pick a time and the sun moves there. This is how the corner terrace looks at that hour.</p>
+      <form id="form" novalidate>
+        <div class="two">
+          <label>Day<input id="day" name="day" type="date" required></label>
+          <label>Time<select id="at" name="at"></select></label>
+        </div>
+        <div class="two">
+          <label>Your name<input id="who" name="who" autocomplete="name" required></label>
+          <label>Phone number<input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label>How many people?<select id="people" name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <button>Ask for this table</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="right" id="friday">
+    <div class="card">
+      <h2>On Fridays we&nbsp;stay&nbsp;up</h2>
+      <p>The sun goes down, the town switches its lights on, and a band plays on the square from 7 until 10. Come early for a table outside.</p>
+      <ul class="bands">
+        <li><b>1st</b><h3>Slow Tram</h3><p>Piano, bass and drums</p></li>
+        <li><b>2nd</b><h3>Marta and the Moon</h3><p>Two voices, one guitar</p></li>
+        <li><b>3rd</b><h3>The Low Keys</h3><p>Old jazz, played softly</p></li>
+        <li><b>4th</b><h3>Open stage</h3><p>Bring your song</p></li>
+      </ul>
+      <p class="small">Free for everyone. Soup, cheese plates and wine until the last song.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p class="big">Come by, the coffee is on</p>
+  <div><h3>Open</h3><dl><dt>Saturday to Thursday</dt><dd>7 am to 7 pm</dd><dt>Friday</dt><dd>7 am to 10 pm</dd></dl></div>
+  <div><h3>Where</h3><p>12 Station Street<br>Eastbrook</p></div>
+  <div><h3>Talk to us</h3><p>(02) 5550 0142<br>hello@arccafe.example</p></div>
+  <p class="sample">Sample website by Nodeway. The café, address, bands and phone number are made up.</p>
+</footer>
+<script type="module" src="/samples/cafe/page.js"></script>
+</body>
+</html>
